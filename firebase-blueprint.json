@@ -1,0 +1,110 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User profile and status within Tablemate.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "favoriteGames": { "type": "array", "items": { "type": "string" } },
+        "level": { "type": "number" },
+        "points": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName"]
+    },
+    "Game": {
+      "title": "Board Game",
+      "description": "Information about a board game.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "minPlayers": { "type": "number" },
+        "maxPlayers": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["Beginner", "Intermediate", "Expert"] },
+        "category": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" }
+      },
+      "required": ["title", "description", "difficulty"]
+    },
+    "Event": {
+      "title": "Social Event",
+      "description": "A board game meetup, shop, or bar location.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "string", "enum": ["event", "bar", "shop"] },
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "locationName": { "type": "string" },
+        "address": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "date": { "type": "string", "format": "date-time" },
+        "maxPlayers": { "type": "number" },
+        "attendees": { "type": "array", "items": { "type": "string" } },
+        "gameToPlay": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "type", "lat", "lng"]
+    },
+    "Review": {
+      "title": "Game Review",
+      "description": "User review for a board game.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "content": { "type": "string" },
+        "rating": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "A message in a discussion thread.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPhoto": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "games/{gameId}": {
+      "schema": "Game",
+      "description": "Board game database."
+    },
+    "games/{gameId}/reviews/{reviewId}": {
+      "schema": "Review",
+      "description": "Reviews for specific games."
+    },
+    "events/{eventId}": {
+      "schema": "Event",
+      "description": "Events, shops, and game bars."
+    },
+    "event_chats/{eventId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Real-time messages for event participants."
+    },
+    "community_chats/{chatId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Messages for general community board game discussions."
+    }
+  }
+}

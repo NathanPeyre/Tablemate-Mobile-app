@@ -1,0 +1,6 @@
+{
+  "name": "Tablemate",
+  "description": "The ultimate social hub for board game enthusiasts to discover games, find local events, and connect with the community.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["firebase", "ai_suggestions", "real_time_chat"]
+}
